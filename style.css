@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--bg:#0a1322;--panel:#132039;--line:#263a5e;--text:#e8eefb;--mute:#8fa2c4;--amber:#ffb347;--blue:#6db8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;display:flex;flex-direction:column;height:100dvh;max-width:720px;margin:auto;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 0;gap:8px}
+header h1{font-size:1.25rem}header div{display:flex;gap:6px;font-size:.85rem}
+#core{display:grid;justify-items:center;gap:6px;padding:8px 0}
+#orb{width:130px;height:130px;border-radius:50%;position:relative;background:none;border:0;--c:var(--amber)}
+#orb i,#orb b{position:absolute;border-radius:50%;inset:0}
+#orb i:first-child{border:3px dashed var(--c);opacity:.7;animation:spin 24s linear infinite}
+#orb i:nth-child(2){inset:14px;border:2px solid var(--c);border-inline-color:transparent;animation:spin 8s linear infinite reverse}
+#orb b{inset:34px;background:radial-gradient(circle,#fff 0,var(--c) 40%,transparent 75%)}
+#orb.listening{--c:var(--blue)}#orb.listening b,#orb.speaking b{animation:pulse .9s ease-in-out infinite alternate}
+#orb.thinking i{animation-duration:1.2s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#status{color:var(--mute);font-size:.9rem}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.msg{max-width:90%;padding:8px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+.user{align-self:flex-start;background:var(--panel)}
+.assistant{align-self:flex-end;border:1px solid var(--line)}
+.error{align-self:center;color:var(--amber)}
+#composer{display:flex;gap:8px;padding:10px 0}
+#input{flex:1;resize:none;min-width:0}
+#sendBtn{background:var(--amber);color:var(--bg);font-weight:700}
+dialog{margin:auto;width:min(94vw,440px);max-height:90dvh;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px}
+dialog::backdrop{background:#000a}
+dialog form{display:grid;gap:10px}
+label{display:grid;gap:4px;font-size:.9rem}label.row{display:flex;align-items:center;gap:8px}
+.note,#setMsg{color:var(--mute);font-size:.8rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-height:620px){#orb{width:84px;height:84px}#orb i:nth-child(2){inset:9px}#orb b{inset:20px}}
+aside{position:fixed;inset-block:0;right:0;width:min(82vw,290px);background:var(--panel);z-index:2;display:flex;flex-direction:column;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));transform:translateX(100%);visibility:hidden;transition:.2s}
+.open aside{transform:none;visibility:visible}
+.open #shade{position:fixed;inset:0;background:#0008;z-index:1}
+#list{flex:1;overflow-y:auto}
+.chat{display:flex;border-radius:10px}.chat.on{background:var(--line)}
+.chat button{background:none;border:0}
+.chat .title{flex:1;min-width:0;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{justify-content:flex-start}
+#orb{width:44px;height:44px;flex:none;padding:0;align-self:center}
+#orb i:first-child{border-width:2px}#orb i:nth-child(2){inset:5px}#orb b{inset:10px}
+#status{text-align:center;font-size:.75rem}
+.msg{white-space:normal}.line{white-space:pre-wrap;min-height:.8em}
+.assistant{border:0;align-self:stretch;max-width:100%;padding:0}
+.head{font-weight:700;font-size:1.1rem}
+code{font-family:monospace;background:var(--panel);border-radius:4px;padding:0 4px}
+.code{background:#050a14;border-radius:10px;margin:6px 0;padding:6px}
+.code button{font-size:.75rem}
+pre{overflow-x:auto;text-align:left;padding:6px;font:13px/1.6 monospace}
+.tools{display:flex;gap:4px;margin-top:-6px}.tools.assistant{justify-content:flex-end}
+.tools button{background:none;border:0;color:var(--mute);font-size:.75rem;padding:0 6px}
+.empty{margin:auto;display:grid;gap:8px;text-align:center;width:100%}
+.empty h2{font-size:1.2rem}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1322">
+<title>جارویس</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <button id="clearBtn">گفتگوی تازه</button>
+  <input id="search" type="search" placeholder="جستجوی گفتگوها">
+  <nav id="list"></nav>
+  <button id="settingsBtn">تنظیمات</button>
+  <button id="installBtn" hidden>نصب اپ</button>
+</aside>
+<div id="shade"></div>
+<header><button id="menuBtn" aria-label="فهرست گفتگوها">☰</button><h1>جارویس</h1></header>
+<main id="log" aria-live="polite"></main>
+<p id="status" role="status">برای صحبت دکمه گرد را بزن</p>
+<form id="composer">
+  <button type="button" id="orb" aria-label="صحبت با جارویس"><i></i><i></i><b></b></button>
+  <textarea id="input" rows="1" placeholder="پیامت را بنویس" dir="auto"></textarea>
+  <button id="sendBtn">ارسال</button>
+</form>
+<dialog id="settings">
+  <form method="dialog">
+    <h2>تنظیمات</h2>
+    <label>سرویس
+      <select id="provider">
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="groq">Groq</option>
+        <option value="custom">سفارشی (سازگار با OpenAI)</option>
+      </select></label>
+    <label>آدرس پایه<input id="base" type="url" dir="ltr"></label>
+    <label>کلید API<input id="key" type="password" dir="ltr" autocomplete="off"></label>
+    <label>نام مدل<input id="model" list="models" dir="ltr"><datalist id="models"></datalist></label>
+    <button type="button" id="loadModels">دریافت فهرست مدل‌ها</button>
+    <p id="setMsg" role="status"></p>
+    <label>چیزهایی که جارویس باید درباره‌ات بداند<textarea id="about" rows="3"></textarea></label>
+    <label class="row"><input id="speak" type="checkbox"> پاسخ‌ها را بلند بخوان</label>
+    <label class="row"><input id="hands" type="checkbox"> گفتگوی پیوسته (بعد از پاسخ دوباره گوش بده)</label>
+    <p class="note">کلید فقط در همین مرورگر ذخیره می‌شود. روی دستگاه مشترک واردش نکن.</p>
+    <div class="actions">
+      <button type="button" id="saveBtn">ذخیره</button>
+      <button type="button" id="forgetBtn">حذف کلید</button>
+      <button value="close">بستن</button>
+    </div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
